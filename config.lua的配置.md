@@ -1,6 +1,6 @@
 >最后更新于2022年05月19日 | [历史记录](https://github.com/SmileYik/MyBlog/commits/master/blogs/other/markdowns/Minecraft/LuaInMinecraftBukkit/config.yml.md)
 
->此页面内容对应于LuaInMinecraftBukkit插件的最新版本(及以上版本)(**version: 1.5**), 历史文档可以插件此页面的历史记录
+>此页面内容对应于LuaInMinecraftBukkit插件的最新版本(及以上版本)(**version: 1.7.1**), 历史文档可以插件此页面的历史记录
 
 插件配置在 `/plugins/LuaInMinecraftBukkit/config.lua`
 
@@ -21,6 +21,12 @@ setting:debug(false)
 -- Inside: 默认模式
 -- Outside: Native模式
 setting:run_mode("Hybrid")
+
+-- 选择Outside模式运行的lua版本
+-- lua_5_4: lua5.4版本
+-- luajit_2_1_0_beta3: luajit2.1.0_beta3版本
+-- 在Inside模式中无效
+setting:native_version("lua_5_4")
 ```
 
 其中需要注意`Hybrid`, `Inside`, `Outside`都是首字母大写.
