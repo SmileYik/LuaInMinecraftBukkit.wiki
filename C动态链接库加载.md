@@ -42,7 +42,7 @@ lua5.4.4源代码([官网获取](http://www.lua.org/versions.html#5.4))
 3. 复制LuaInMinecraftBukkit.jar(压缩包打开)中的`libs/lua5.4/linux/liblua.so`文件
 到 `lualib` 目录中
 4. 当前目录看起来是这个样子, 并且进入 `lualib` 目录
-```
+```bash
 ❯ tree lualib
 lualib
 ├── liblua.so
@@ -61,7 +61,7 @@ lualib
 3 directories, 76 files
 ```
 5. 创建一个名为 `lualib.c` 文件, 在里面填写入如下内容
-```
+```c
 #include <stdio.h>
 #include "lua-5.4.4/src/lua.h"
 #include "lua-5.4.4/src/lualib.h"
@@ -121,7 +121,7 @@ int luaopen_lualib(lua_State* L) {
 }
 ```
 6. 在当前目录下打开终端, 输入如下指令对`lualib.c`进行编译
-```
+```bash
 gcc -shared -fPIC lualib.c -L$PWD -llua -o lualib.so
 ```
 
@@ -133,7 +133,7 @@ gcc -shared -fPIC lualib.c -L$PWD -llua -o lualib.so
 文件夹, 进入该文件夹
 2. 创建`lua_plugin.yml`文件在`clibtest`文件夹下, 并填入以下信息, 向插件注册该
 lua插件
-```
+```yaml
 # 展示用的名字
 displayName: clibtest
 # 脚本插件id, 建议插件id与目录名保持一致, 并且只使用26个英文字母组成
@@ -151,7 +151,7 @@ softDependents: []
 mode: Outside
 ```
 3. 创建`main.lua`文件, 在其中写入如下文本
-```
+```lua
 local mylib = require("lualib")
 
 -- 当脚本插件被启用时会执行这个方法
@@ -170,7 +170,7 @@ end
 4. 在`clibtest`文件夹下创建一个`c_libraries`文件夹, 并且将之前编译好的"lualib.so"
 文件复制到`c_libraries`文件夹中
 5. 启动服务器后看见如下效果
-```
+```bash
 [15:54:06] [Server thread/INFO]: [LuaInMinecraftBukkit] 版本已加载: LUA_5_4
 [15:54:06] [Server thread/INFO]: [LuaInMinecraftBukkit] 正在启用混合模式.....
 [15:54:06] [Server thread/INFO]: [LuaInMinecraftBukkit] 正在加载插件: clibtest(clibtest), 作者: SmileYik, 版本: 1.0
