@@ -1,4 +1,4 @@
->最后更新于2022年05月19日 | [历史记录](https://github.com/SmileYik/LuaInMinecraftBukkt/wiki/C%E5%8A%A8%E6%80%81%E9%93%BE%E6%8E%A5%E5%BA%93%E5%8A%A0%E8%BD%BD/_history)
+>最后更新于2022年10月23日 | [历史记录](https://github.com/SmileYik/LuaInMinecraftBukkt/wiki/C%E5%8A%A8%E6%80%81%E9%93%BE%E6%8E%A5%E5%BA%93%E5%8A%A0%E8%BD%BD/_history)
 
 >此页面内容对应于LuaInMinecraftBukkit插件的最新版本(及以上版本)(**version: 1.7.1**), 历史文档可以插件此页面的历史记录
 
