@@ -13,14 +13,14 @@ ffi的使用方法可以在官网找到: [ext_ffi](http://luajit.org/ext_ffi.htm
 
 在 LuaInMinecraftBukkit 插件目录下的 `config.lua` 配置文件中, 使用如下配置来启动
 luagit2.1.0beta3
-```
+```lua
 setting:native_version("luajit_2_1_0_beta3")
 ```
 
 #### linux环境下使用
 
 ##### 1. 创建一个文件名叫`apriori_lib.cpp`, 填入以下内容, **而不必刻意去在意apriori算法的实现**
-```
+```cpp
 #include <iostream>
 #include <string>
 #include <vector>
@@ -294,7 +294,7 @@ int main(int argc, char **argv)
 
 在这个较长的代码里, 需要在意的代码仅仅只有如下这些, 因为我们在意的是如何利用
 lua去调用这个算法, 而不是apripri算法的实现.
-```
+```cpp
 /*
  * 创建一个vector<itemset>并返回其指针.
  */
@@ -322,12 +322,12 @@ void apripri(uint64_t itemsetsPtr, int min_sup);
 ```
 
 ##### 2. 将`apriori_lib.cpp`使用如下指令编译为动态链接库
-```
+```bash
 c++ -shared -fPIC apriori_lib.cpp -o apriori_lib.so
 ```
 
 ##### 3. 创建一个以Outside(Native)方式运行的插件, 在main.lua中写下如下代码:
-```
+```lua
 local ffi = require "ffi"
 local apriori = ffi.load(self:getRequirePath("c_libraries/apriori_lib.so"))
 
@@ -383,7 +383,7 @@ end
 ```
 
 ##### 4. 启动服务器, 将会看到如下信息
-```
+```bash
 [18:31:06] [Server thread/INFO]: [LuaInMinecraftBukkit] Enabling LuaInMinecraftBukkit v1.7.1
 [18:31:06] [Server thread/INFO]: [LuaInMinecraftBukkit] 版本已加载: LUAJIT_2_1_0_BETA3
 [18:31:06] [Server thread/INFO]: [LuaInMinecraftBukkit] 正在启用混合模式.....
@@ -415,23 +415,23 @@ I1, I2, I5, 2
 1. 因为c++支持方法重载, 故在其编译过程中会对函数名按照一定规则进行重命名, 这就是为什么
 在ffi.cdef中, 声明的函数名与之前编写的函数名不一样, 要较为方便的获取重命名后的函数名, 
 在**linux**系统下可以使用命令去查找
-```
+```bash
 nm -D <动态链接库> | grep <函数名>
 ```
 
 举个例子, 就以上写的代码, 我想查找`add_item_to_set`函数编译后的函数名, 可以这样:
-```
+```bash
 ❯ nm -D apriori_lib.so | grep add_item_to_set
 000000000001d15d T _Z15add_item_to_setmiPc
 ```
 这样查找出来的函数名就是`_Z15add_item_to_setmiPc`, 之后在ffi.cdef中这样声明
-```
+```lua
 ffi.cdef[[
 void _Z15add_item_to_setmiPc(uint64_t itemsetsPtr, int idx, char* str);
 ]]
 ```
 这样就能正常使用了, 要是嫌弃函数名称难读, 可以这样重命名函数名为你想要的函数名
-```
+```lua
 local ffi = require "ffi"
 local apriori_lib = ffi.load(self:getRequirePath("c_libraries/apriori_lib.so"))
 ffi.cdef[[
